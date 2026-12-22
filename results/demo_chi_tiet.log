@@ -1,0 +1,391 @@
+####################################################################################################
+#  DT097 - ĐÁNH GIÁ k-ANONYMITY, l-DIVERSITY VÀ t-CLOSENESS  -  DEMO CHI TIẾT
+#  Cấu hình: k = 5, l = 2, xóa tối đa 5%, seeds = [0, 1, 2]
+####################################################################################################
+
+====================================================================================================
+  BƯỚC 1. ĐỌC DỮ LIỆU GỐC
+====================================================================================================
+  >> Dữ liệu UCI Adult là kết quả điều tra dân số Mỹ năm 1994, công khai miễn phí.
+  >> Mỗi dòng là một người, gồm 15 cột. Dữ liệu KHÔNG có tên hay số CCCD, tức là
+  >> theo cách nghĩ thông thường thì nó đã "ẩn danh". Đề tài sẽ chỉ ra điều đó chưa đủ.
+
+    Số dòng ban đầu : 48,842  (adult.data + adult.test)
+    Số cột          : 15
+
+--- 5 dòng đầu tiên (một số cột) ---
+     age    sex education     marital_status        occupation native_country        workclass  hours_per_week income
+      39   Male Bachelors      Never-married      Adm-clerical  United-States        State-gov              40  <=50K
+      50   Male Bachelors Married-civ-spouse   Exec-managerial  United-States Self-emp-not-inc              13  <=50K
+      38   Male   HS-grad           Divorced Handlers-cleaners  United-States          Private              40  <=50K
+      53   Male      11th Married-civ-spouse Handlers-cleaners  United-States          Private              40  <=50K
+      28 Female Bachelors Married-civ-spouse    Prof-specialty           Cuba          Private              40  <=50K
+
+--- Làm sạch dữ liệu ---
+  >> Một số ô có giá trị '?' (không rõ). Số ô thiếu theo từng cột:
+                    Số ô '?'
+    workclass           2799
+    occupation          2809
+    native_country       857
+
+    48,842 dòng  -> bỏ dòng có '?'  -> 45,222 dòng  -> bỏ dòng trùng hoàn toàn  -> 45,175 dòng
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 2. CHỌN QUASI-IDENTIFIER (QI) VÀ THUỘC TÍNH NHẠY CẢM
+====================================================================================================
+  >> Quasi-identifier (QI) là các cột KHÔNG chỉ ra trực tiếp một người, nhưng khi
+  >> KẾT HỢP lại thì có thể khoanh vùng đến đúng một người. Đây là những thông tin
+  >> mà người ngoài (hàng xóm, đồng nghiệp) dễ dàng biết về một ai đó.
+
+--- 6 QI được chọn ---
+    - age              (tuổi): 74 giá trị khác nhau
+    - sex              (giới tính): 2 giá trị khác nhau
+    - education        (trình độ học vấn): 16 giá trị khác nhau
+    - marital_status   (tình trạng hôn nhân): 7 giá trị khác nhau
+    - occupation       (nghề nghiệp): 14 giá trị khác nhau
+    - native_country   (quốc gia): 41 giá trị khác nhau
+
+--- Thuộc tính nhạy cảm ---
+  >> income (thu nhập/năm) là thông tin cần bảo vệ. Phân phối trên toàn bảng:
+    income  Số người  Tỉ lệ (%)
+     <=50K     33973       75.2
+      >50K     11202       24.8
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 3. ĐO MỨC ĐỘ RIÊNG TƯ TRƯỚC KHI ẨN DANH
+====================================================================================================
+  >> Gom những người có CÙNG giá trị ở cả 6 QI vào một nhóm, gọi là equivalence class.
+  >> Kẻ tấn công chỉ dựa vào QI thì không phân biệt được những người trong cùng một nhóm.
+  >> Nhóm càng nhỏ, càng dễ bị nhận diện. Nhóm chỉ có 1 người nghĩa là bị lộ hoàn toàn.
+
+    45,175 người được chia thành 17,071 equivalence class.
+
+--- Phân bố kích thước nhóm ---
+    Kích thước nhóm  Số nhóm  Số người  % người
+            1 người    11048     11048    24.46
+                2-4     3972     10235    22.66
+                5-9     1182      7505    16.61
+              10-49      847     15109    33.45
+              50-99       22      1278     2.83
+            100-999        0         0     0.00
+            >= 1000        0         0     0.00
+
+--- Ví dụ 1: một người DUY NHẤT trong bảng (k = 1) ---
+     age    sex education     marital_status occupation native_country income
+      17 Female      10th Married-civ-spouse      Sales  United-States  <=50K
+  >> Chỉ có đúng 1 người có tổ hợp QI này. Ai biết 6 thông tin trên về người đó
+  >> sẽ tìm ra ngay dòng của họ và biết luôn thu nhập. Trong bài báo, đây là
+  >> trường hợp dữ liệu "truy vết được" (traceable, ký hiệu !X).
+
+--- Ví dụ 2: một nhóm ĐỒNG NHẤT về thu nhập (l = 1) ---
+    Nhóm này có 72 người (in 6 người đầu):
+     age    sex    education marital_status   occupation native_country income
+      20 Female Some-college  Never-married Adm-clerical  United-States  <=50K
+      20 Female Some-college  Never-married Adm-clerical  United-States  <=50K
+      20 Female Some-college  Never-married Adm-clerical  United-States  <=50K
+      20 Female Some-college  Never-married Adm-clerical  United-States  <=50K
+      20 Female Some-college  Never-married Adm-clerical  United-States  <=50K
+      20 Female Some-college  Never-married Adm-clerical  United-States  <=50K
+  >> Nhóm có 72 người nên kẻ tấn công KHÔNG biết ai là nạn nhân, nhưng TẤT CẢ
+  >> đều có income = <=50K. Vì vậy chỉ cần biết nạn nhân thuộc nhóm này
+  >> là biết chắc thu nhập. Đây là tri thức "de dicto" trong bài báo ("ai có các đặc
+  >> điểm này cũng có thu nhập như vậy"), và là lý do cần l-diversity.
+  >> Toàn bảng có 849 nhóm (>= 5 người) đồng nhất như vậy.
+
+--- Ví dụ 3: cách tính t-closeness ---
+    Tỉ lệ >50K trên TOÀN bảng                    : 0.248
+    Nhóm lớn nhất (72 người): 20, Female, Some-college, Never-married, Adm-clerical, United-States
+    Tỉ lệ >50K trong nhóm này                    : 0.000
+    t = |0.000 - 0.248| = 0.248
+  >> t-closeness đo phân phối thu nhập trong nhóm LỆCH bao nhiêu so với toàn bảng.
+  >> t = 0: nhóm giống hệt toàn bảng, kẻ tấn công không học thêm được gì.
+  >> t lớn: nhóm "tiết lộ" nhiều về thu nhập. Nhóm 1 người có >50K cho t lớn nhất:
+  >> |1 - 0.248| = 0.752.
+
+--- Tổng hợp chỉ số TRƯỚC ẩn danh ---
+    k-anonymity                 : 1   (nhóm nhỏ nhất có 1 người)
+    Người duy nhất              : 24.46%
+    Rủi ro định danh trung bình : 0.3779  (= số nhóm / số người)
+    l-diversity (min)           : 1
+    Người nằm trong nhóm l = 1  : 60.81%
+    t-closeness (max)           : 0.752
+  >> Kết luận: dù không có tên, dữ liệu này KHÔNG an toàn để công bố.
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 4. CÂY PHÂN CẤP TỔNG QUÁT HÓA (CÁCH LÀM MỜ TỪNG CỘT)
+====================================================================================================
+  >> Để các nhóm to hơn, ta thay giá trị cụ thể bằng giá trị khái quát hơn
+  >> (generalization). Mỗi QI có nhiều "nấc" làm mờ, nấc càng cao càng mờ.
+
+--- age (tuổi) - ví dụ với người 37 tuổi ---
+    nấc 0 (giữ nguyên    ): 37
+    nấc 1 (khoảng 5 năm  ): 35-39
+    nấc 2 (khoảng 10 năm ): 30-39
+    nấc 3 (khoảng 20 năm ): 20-39
+    nấc 4 (ẩn (*)        ): *
+
+    sex (giới tính):  nấc 0 = Male / Female,  nấc 1 = *
+
+--- education (trình độ học vấn) ---
+    nấc 1 (nhóm nhỏ):
+      Bachelors              <- Bachelors
+      Below-HS               <- 10th, 11th, 12th, 1st-4th, 5th-6th, 7th-8th, 9th, Preschool
+      Graduate               <- Doctorate, Masters, Prof-school
+      HS-grad                <- HS-grad
+      Some-college/Assoc     <- Assoc-acdm, Assoc-voc, Some-college
+    nấc 2 (nhóm lớn):
+      Below-HS               <- 10th, 11th, 12th, 1st-4th, 5th-6th, 7th-8th, 9th, Preschool
+      HS/College             <- Assoc-acdm, Assoc-voc, HS-grad, Some-college
+      Higher-Education       <- Bachelors, Doctorate, Masters, Prof-school
+    nấc 3 (ẩn): *
+
+--- marital_status (tình trạng hôn nhân) ---
+    nấc 1 (nhóm):
+      Married                <- Married-AF-spouse, Married-civ-spouse, Married-spouse-absent
+      Never-married          <- Never-married
+      Previously-married     <- Divorced, Separated, Widowed
+    nấc 2 (ẩn): *
+
+--- occupation (nghề nghiệp) ---
+    nấc 1 (nhóm nghề):
+      Blue-collar            <- Craft-repair, Farming-fishing, Handlers-cleaners, Machine-op-inspct,
+                                Transport-moving
+      Service/Military       <- Armed-Forces, Other-service, Priv-house-serv, Protective-serv
+      White-collar           <- Adm-clerical, Exec-managerial, Prof-specialty, Sales, Tech-support
+    nấc 2 (ẩn): *
+
+--- native_country (quốc gia) ---
+    nấc 1 (châu lục):
+      Asia                   <- Cambodia, China, Hong, India, Iran, Japan, Laos, Philippines, South,
+                                Taiwan, Thailand, Vietnam
+      Europe                 <- England, France, Germany, Greece, Holand-Netherlands, Hungary,
+                                Ireland, Italy, Poland, Portugal, Scotland, Yugoslavia
+      Latin-America          <- Columbia, Cuba, Dominican-Republic, Ecuador, El-Salvador, Guatemala,
+                                Haiti, Honduras, Jamaica, Mexico, Nicaragua, Peru, Puerto-Rico,
+                                Trinadad&Tobago
+      North-America          <- Canada, Outlying-US(Guam-USVI-etc), United-States
+    nấc 2 (Bắc Mỹ / Khác):
+      North-America          <- Canada, Outlying-US(Guam-USVI-etc), United-States
+      Other                  <- Cambodia, China, Columbia, Cuba, Dominican-Republic, Ecuador,
+                                El-Salvador, England, France, Germany, Greece, Guatemala, Haiti,
+                                Holand-Netherlands, Honduras, Hong, Hungary, India, Iran, Ireland,
+                                Italy, Jamaica, Japan, Laos, Mexico, Nicaragua, Peru, Philippines,
+                                Poland, Portugal, Puerto-Rico, Scotland, South, Taiwan, Thailand,
+                                Trinadad&Tobago, Vietnam, Yugoslavia
+    nấc 3 (ẩn): *
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 5. ẨN DANH HÓA BẰNG PHƯƠNG PHÁP THỦ CÔNG
+====================================================================================================
+  >> Chọn sẵn một nấc cố định cho mỗi cột (theo ví dụ trong Project Brief), sau đó
+  >> XÓA những nhóm vẫn chưa đạt k = 5 người hoặc chưa đủ l = 2 giá trị thu nhập.
+
+    Mức đã chọn: age: khoảng 10 năm, sex: giữ nguyên, education: nhóm lớn, marital_status: nhóm, occupation: nhóm nghề, native_country: châu lục
+
+--- Sau khi làm mờ (chưa xóa) ---
+    Số nhóm                                  : 968
+    Nhóm có < 5 người (vi phạm k)            : 494 nhóm, 927 người
+    Nhóm đủ 5 người nhưng < 2 mức thu nhập   : 170 nhóm, 4,308 người
+
+    => Xóa 5,235 người (11.59%), còn lại 39,940 người trong 304 nhóm.
+
+--- Ví dụ một người bị xóa ---
+    Dữ liệu gốc  : age=28, sex=Female, education=Bachelors, marital_status=Married-civ-spouse, occupation=Prof-specialty, native_country=Cuba
+    Sau làm mờ   : age=20-29, sex=Female, education=Higher-Education, marital_status=Married, occupation=White-collar, native_country=Latin-America
+    Nhóm của người này có 4 người, 2 mức thu nhập -> không đạt, phải xóa.
+
+--- Kết quả ---
+    k = 5,  l (min) = 2,  t (max) = 0.636,  mất mát thông tin LM = 0.255
+  >> Đạt yêu cầu an toàn, nhưng phải xóa 11.6% số người, khá nhiều.
+  >> Mức làm mờ chọn theo cảm tính nên chưa chắc là tốt nhất. Bước sau dùng Lattice
+  >> để máy tự tìm phương án tốt hơn.
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 6. ẨN DANH HÓA BẰNG PHƯƠNG PHÁP LATTICE (TỰ ĐỘNG TÌM PHƯƠNG ÁN TỐT NHẤT)
+====================================================================================================
+  >> Mỗi cột có vài nấc làm mờ: 5 x 2 x 4 x 3 x 3 x 4 = 1,440 cách kết hợp.
+  >> Lattice THỬ TẤT CẢ các cách. Với mỗi cách, máy kiểm tra:
+  >>   (1) phải xóa bao nhiêu người để đạt k = 5, l = 2?
+  >>       Nếu xóa quá 5% thì LOẠI.
+  >>   (2) mất bao nhiêu thông tin (điểm LM, từ 0 đến 1, càng thấp càng tốt)?
+  >> Cuối cùng chọn cách có LM thấp nhất trong các cách hợp lệ.
+
+    Đang thử 1,440 phương án...
+    Xong sau 6.9 giây.
+
+--- Thống kê quá trình thử ---
+    Hợp lệ (xóa <= 5%)  : 467 phương án
+    Bị loại (xóa quá nhiều): 973 phương án
+
+--- Hai trường hợp cực đoan ---
+    Không làm mờ gì : phải xóa 67.85% người, LM = 0.678
+    Làm mờ tất cả   : xóa 0.0% người, LM = 1.0  (an toàn nhưng vô dụng)
+
+--- 5 phương án hợp lệ tốt nhất (LM thấp nhất) ---
+              age        sex education marital_status occupation native_country  Xóa (%)    LM
+           ẩn (*) giữ nguyên  nhóm nhỏ     giữ nguyên  nhóm nghề  Bắc Mỹ / Khác     4.81 0.287
+    khoảng 20 năm giữ nguyên  nhóm lớn     giữ nguyên     ẩn (*)  Bắc Mỹ / Khác     4.53 0.299
+           ẩn (*) giữ nguyên  nhóm lớn     giữ nguyên  nhóm nghề  Bắc Mỹ / Khác     4.19 0.303
+           ẩn (*) giữ nguyên  nhóm nhỏ           nhóm  nhóm nghề  Bắc Mỹ / Khác     2.67 0.310
+           ẩn (*) giữ nguyên  nhóm nhỏ           nhóm  nhóm nghề       châu lục     4.10 0.312
+
+--- Vài phương án LM thấp hơn nhưng BỊ LOẠI vì phải xóa quá nhiều người ---
+              age        sex education marital_status occupation native_country  Xóa (%)    LM
+    khoảng 20 năm giữ nguyên  nhóm nhỏ     giữ nguyên  nhóm nghề  Bắc Mỹ / Khác    10.76 0.220
+    khoảng 20 năm giữ nguyên  nhóm lớn     giữ nguyên  nhóm nghề  Bắc Mỹ / Khác     8.99 0.225
+    khoảng 20 năm giữ nguyên  nhóm nhỏ     giữ nguyên  nhóm nghề       châu lục    12.12 0.226
+
+--- Phương án được chọn ---
+    age: ẩn (*), sex: giữ nguyên, education: nhóm nhỏ, marital_status: giữ nguyên, occupation: nhóm nghề, native_country: Bắc Mỹ / Khác
+    Xóa 2,175 người (4.81%), còn 43,000 người trong 187 nhóm
+    k = 5,  l (min) = 2,  t (max) = 0.593,  LM = 0.287
+  >> Lattice chọn ẩn hẳn: age; giữ nguyên: sex, marital_status.
+  >> Tức là máy chấp nhận hy sinh hoàn toàn một vài cột để giữ chi tiết ở các cột khác,
+  >> một lựa chọn người làm bằng tay khó nghĩ ra. Các cột còn lại được làm mờ vừa phải.
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 7. SO SÁNH TRỰC TIẾP MỘT SỐ DÒNG DỮ LIỆU TRƯỚC VÀ SAU
+====================================================================================================
+
+    Người #12190:
+                age   sex           education      marital_status         occupation native_country income
+    Gốc          36  Male        Some-college  Married-civ-spouse  Machine-op-inspct  United-States  <=50K
+    Thủ công  30-39  Male          HS/College             Married        Blue-collar  North-America  <=50K
+    Lattice       *  Male  Some-college/Assoc  Married-civ-spouse        Blue-collar  North-America  <=50K
+
+    Người #23109:
+                age     sex   education      marital_status    occupation native_country income
+    Gốc          47  Female     HS-grad           Separated         Sales  United-States  <=50K
+    Thủ công  40-49  Female  HS/College  Previously-married  White-collar  North-America  <=50K
+    Lattice       *  Female     HS-grad           Separated  White-collar  North-America  <=50K
+
+    Người #28804:
+                age   sex           education      marital_status    occupation native_country income
+    Gốc          27  Male        Some-college  Married-civ-spouse         Sales  United-States  <=50K
+    Thủ công  20-29  Male          HS/College             Married  White-collar  North-America  <=50K
+    Lattice       *  Male  Some-college/Assoc  Married-civ-spouse  White-collar  North-America  <=50K
+
+    Người #38437:
+                age     sex           education marital_status    occupation native_country income
+    Gốc          18  Female        Some-college  Never-married         Sales  United-States  <=50K
+    Thủ công  10-19  Female          HS/College  Never-married  White-collar  North-America  <=50K
+    Lattice       *  Female  Some-college/Assoc  Never-married  White-collar  North-America  <=50K
+  >> Cột income giữ nguyên để dữ liệu vẫn dùng được cho phân tích; chỉ các QI bị làm mờ.
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 8. MÔ PHỎNG TẤN CÔNG ĐỊNH DANH LẠI (RE-IDENTIFICATION)
+====================================================================================================
+  >> Giả sử kẻ tấn công biết 6 thông tin QI thật của nạn nhân (ví dụ hàng xóm) và
+  >> biết cách làm mờ (thường được công bố kèm dữ liệu). Họ dò trong bảng đã công bố
+  >> xem có bao nhiêu người khớp.
+
+--- Một nạn nhân cụ thể ---
+    Kẻ tấn công biết: age=17, sex=Female, education=HS-grad, marital_status=Never-married, occupation=Adm-clerical, native_country=United-States
+
+    [Trước] khớp 1 người -> định danh chắc chắn, biết income = <=50K
+
+    [Thủ công] kẻ tấn công làm mờ thông tin theo cùng cách:
+       age=10-19, sex=Female, education=HS/College, marital_status=Never-married, occupation=White-collar, native_country=North-America
+       -> khớp 319 người -> xác suất đoán trúng nạn nhân = 1/319 = 0.0031
+       -> thu nhập trong nhóm: <=50K: 318 người (99.7%), >50K: 1 người (0.3%)
+
+    [Lattice] kẻ tấn công làm mờ thông tin theo cùng cách:
+       age=*, sex=Female, education=HS-grad, marital_status=Never-married, occupation=White-collar, native_country=North-America
+       -> khớp 903 người -> xác suất đoán trúng nạn nhân = 1/903 = 0.0011
+       -> thu nhập trong nhóm: <=50K: 894 người (99.0%), >50K: 9 người (1.0%)
+  >> Danh tính đã được bảo vệ. Nhưng hãy để ý phân phối thu nhập trong nhóm: nếu một mức
+  >> thu nhập chiếm gần hết nhóm, thì dù nhóm đạt l = 2 (có cả 2 mức thu nhập), kẻ tấn công
+  >> vẫn đoán đúng thu nhập với xác suất rất cao. Đây là điểm yếu của l-diversity mà
+  >> t-closeness đo được.
+
+--- Tấn công trên diện rộng: 2,000 nạn nhân ngẫu nhiên x 3 lần (seed) ---
+    Kịch bản  Seed  Định danh chắc chắn (%)  XS đoán trúng TB  Biết chắc income (%)  Đoán đúng income (%)
+       Trước     0                    22.05            0.3598                 59.40                 87.40
+       Trước     1                    23.85            0.3744                 60.85                 87.95
+       Trước     2                    23.50            0.3719                 60.00                 87.40
+    Thủ công     0                     0.00            0.0065                  0.00                 81.85
+    Thủ công     1                     0.00            0.0063                  0.00                 82.55
+    Thủ công     2                     0.00            0.0071                  0.00                 81.55
+     Lattice     0                     0.00            0.0040                  0.00                 81.95
+     Lattice     1                     0.00            0.0039                  0.00                 82.95
+     Lattice     2                     0.00            0.0041                  0.00                 82.70
+  >> "Đoán đúng income" là khi kẻ tấn công đoán theo giá trị chiếm đa số trong nhóm khớp.
+  >> Mốc so sánh: đoán bừa "<=50K" cho tất cả mọi người đã đúng 75%. Trước ẩn danh kẻ
+  >> tấn công đoán đúng 88%, sau ẩn danh (Lattice) còn 83%.
+  >> Phần lợi thế còn lại là thông tin thống kê
+  >> (ví dụ người trẻ thường thu nhập thấp) mà dữ liệu vẫn giữ. Đây cũng chính là thứ làm
+  >> dữ liệu còn hữu ích, và là rủi ro mà t-closeness dùng để đo.
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 9. ĐO TÍNH HỮU ÍCH: DỮ LIỆU SAU ẨN DANH CÒN DÙNG ĐƯỢC KHÔNG?
+====================================================================================================
+  >> Huấn luyện mô hình Logistic Regression dự đoán income CHỈ từ 6 QI, chia 70% để
+  >> học / 30% để kiểm tra, lặp lại với 3 seed. So độ chính xác trên dữ liệu gốc và
+  >> dữ liệu đã ẩn danh: chênh lệch càng nhỏ, dữ liệu càng giữ được giá trị.
+    Kịch bản  Seed  Số dòng học  Số dòng kiểm tra  Độ chính xác  F1 (>50K)  ROC-AUC
+       Trước     0        31622             13553        0.8316     0.6200   0.8816
+       Trước     1        31622             13553        0.8322     0.6204   0.8855
+       Trước     2        31622             13553        0.8313     0.6234   0.8816
+    Thủ công     0        27928             12012        0.8049     0.5935   0.8523
+    Thủ công     1        27979             11961        0.8013     0.5881   0.8562
+    Thủ công     2        27961             11979        0.8008     0.5865   0.8519
+     Lattice     0        30093             12907        0.8155     0.5976   0.8539
+     Lattice     1        30123             12877        0.8116     0.5894   0.8599
+     Lattice     2        30095             12905        0.8105     0.5862   0.8541
+
+--- Trung bình 3 seed ---
+    Kịch bản  Độ chính xác  F1 (>50K)  ROC-AUC
+       Trước        0.8317     0.6213   0.8829
+    Thủ công        0.8023     0.5894   0.8535
+     Lattice        0.8125     0.5911   0.8560
+
+[Nhấn Enter để sang bước tiếp theo...]
+====================================================================================================
+  BƯỚC 10. BẢNG TỔNG KẾT VÀ KẾT LUẬN
+====================================================================================================
+
+Chỉ số                                       Trước    Thủ công     Lattice
+Số record được công bố                       45175       39940       43000
+Số equivalence class                         17071         304         187
+k-anonymity                                      1           5           5
+Record duy nhất (%)                          24.46        0.00        0.00
+Rủi ro định danh tối đa (1/k)                1.000       0.200       0.200
+Rủi ro định danh trung bình                 0.3779      0.0076      0.0043
+Record có rủi ro > 0.2 (%)                   47.11        0.00        0.00
+l-diversity (min)                                1           2           2
+Record trong nhóm l=1 (%)                    60.81        0.00        0.00
+t-closeness (max)                            0.752       0.636       0.593
+t-closeness (TB có trọng số)                 0.286       0.224       0.215
+Tỉ lệ record bị xóa (%)                       0.00       11.59        4.81
+Mất mát thông tin (LM)                       0.000       0.255       0.287
+Tấn công: định danh chắc chắn (%)            23.13        0.00        0.00
+Tấn công: xác suất đoán đúng TB             0.3687      0.0066      0.0040
+Tấn công: biết chắc income (%)               60.08        0.00        0.00
+Hữu ích: độ chính xác                       0.8317      0.8023      0.8126
+Hữu ích: F1 (>50K)                          0.6213      0.5894      0.5911
+Hữu ích: ROC-AUC                            0.8829      0.8535      0.8560
+Thời gian ẩn danh (giây)                     0.000       0.112       6.939
+
+--- Kết luận ---
+  >> 1. Dữ liệu "không có tên" vẫn KHÔNG an toàn: 24.5% người là duy nhất,
+  >>    kẻ tấn công biết chắc thu nhập của 60% nạn nhân.
+  >> 2. Sau ẩn danh (k = 5, l = 2): không ai bị định danh chắc chắn, không ai bị lộ chắc
+  >>    chắn thu nhập.
+  >> 3. Cái giá: Lattice xóa 4.8% người, độ chính xác mô hình giảm từ
+  >>    0.832 xuống 0.813. Dữ liệu vẫn hữu ích.
+  >> 4. Lattice tốt hơn Thủ công: xóa ít hơn (4.8% so với 11.6%),
+  >>    độ chính xác cao hơn (0.813 so với 0.802).
+  >> 5. k-anonymity chỉ che DANH TÍNH; phải thêm l-diversity để không lộ chắc chắn thu nhập,
+  >>    và t-closeness cho thấy vẫn còn rủi ro suy luận xác suất (t max = 0.593).
+  >>    Điều này khớp với ý bài báo: ẩn được danh tính chưa đủ, phải xét loại tri thức
+  >>    mà dữ liệu cho phép suy ra.
+
+Toàn bộ nội dung đã lưu vào results/demo_chi_tiet.log

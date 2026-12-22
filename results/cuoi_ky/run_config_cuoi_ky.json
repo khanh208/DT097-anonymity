@@ -1,0 +1,73 @@
+{
+  "args": {
+    "k": 5,
+    "l": 2,
+    "t": 0.2,
+    "max_suppression": 0.05,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "targets": 2000,
+    "t_sweep": [
+      0.5,
+      0.4,
+      0.3,
+      0.2,
+      0.15,
+      0.1
+    ],
+    "k_sweep": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "no_sweep": false
+  },
+  "qi": [
+    "age",
+    "sex",
+    "education",
+    "marital_status",
+    "occupation",
+    "native_country"
+  ],
+  "sensitive": "income",
+  "preprocessing": {
+    "raw_rows": 48842,
+    "after_dropna": 45222,
+    "after_dedup": 45175
+  },
+  "weights": {
+    "age": 0.11048145149768933,
+    "sex": 0.04640697176056005,
+    "education": 0.16762702985856623,
+    "marital_status": 0.46287918472308076,
+    "occupation": 0.1661983903995434,
+    "native_country": 0.04640697176056005
+  },
+  "accuracy_without_column": {
+    "base": 0.8316977790895005,
+    "age": 0.8259917853365799,
+    "sex": 0.831623994687523,
+    "education": 0.8230404092574829,
+    "marital_status": 0.8077916328488158,
+    "occupation": 0.8231141936594604,
+    "native_country": 0.8306893922624757
+  },
+  "data_sha256": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+  },
+  "versions": {
+    "python": "3.14.3",
+    "pandas": "3.0.1",
+    "numpy": "2.4.3",
+    "scikit-learn": "1.8.0"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "total_runtime_s": 216.45
+}

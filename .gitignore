@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Dữ liệu sinh lại được (python download_data.py / python main.py)
+data/raw/adult.zip
+data/processed/
+data/tyae025.pdf
+
+# Bảng dữ liệu đã ẩn danh (lớn, chạy lại script là có)
+results/adult_anonymized*.csv
+results/cuoi_ky/adult_*.csv
+
+# Word/Office tạm, hệ điều hành
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Bí mật (phòng xa)
+.env
+*.key

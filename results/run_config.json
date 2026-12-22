@@ -1,0 +1,48 @@
+{
+  "args": {
+    "k": 5,
+    "l": 2,
+    "max_suppression": 0.05,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "targets": 2000,
+    "k_sweep": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "no_sweep": true
+  },
+  "qi": [
+    "age",
+    "sex",
+    "education",
+    "marital_status",
+    "occupation",
+    "native_country"
+  ],
+  "sensitive": "income",
+  "preprocessing": {
+    "raw_rows": 48842,
+    "after_dropna": 45222,
+    "after_dedup": 45175
+  },
+  "data_sha256": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05"
+  },
+  "versions": {
+    "python": "3.14.3",
+    "pandas": "3.0.1",
+    "numpy": "2.4.3",
+    "scikit-learn": "1.8.0"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "total_runtime_s": 28.42
+}

@@ -1,0 +1,7 @@
+﻿Phương án,QI sau làm mờ,Số bản ghi khớp,XS định danh,≤50K trong nhóm (%)
+Trước,"17, Female, HS-grad, Never-married, Adm-clerical, United-States",1,"1,0000",100
+Thủ công,"10-19, Female, HS/College, Never-married, White-collar, North-America",319,"0,0031","99,7"
+"Lattice GK, Lattice+TS","*, Female, HS-grad, Never-married, White-collar, North-America",903,"0,0011","99,0"
+Lattice+t,"*, Female, *, *, *, United-States",13.457,"0,0001","88,5"
+Mondrian,"17-21, Female, {Below-HS, HS-grad}, {Married, Never-married}, {Priv-house-serv, Protective-serv, Adm-clerical}, {Outlying-US, United-States}",199,"0,0050","99,5"
+Mondrian+t,"17-37, Female, *, *, *, United-States",7.538,"0,0001","92,6"

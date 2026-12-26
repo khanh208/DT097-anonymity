@@ -1,0 +1,9 @@
+﻿Hạng mục,Cách thực hiện,Bằng chứng
+Dữ liệu cố định,"So SHA-256 khi tải, ghi lại mã băm mỗi lần chạy","download_data.py, run_config"
+Seed cố định,"Seed 0, 1, 2 cho chọn nạn nhân và chia train/test",run_config
+Phiên bản thư viện,"Khóa trong requirements.txt, ghi phiên bản thực tế","requirements.txt, run_config"
+Tách train/test,"Chia trên chỉ số bản ghi gốc, phân tầng, dùng chung cho mọi phương án",evaluation.py
+Rò rỉ trong tấn công,Kẻ tấn công chỉ dùng bảng công bố và QI của nạn nhân,evaluation.py
+"Nhật ký, kết quả thô",Ghi toàn bộ màn hình ra log; lưu mọi chỉ số kèm độ lệch chuẩn,"results/*.log, *.csv"
+Chạy lại kiểm chứng,41 chỉ số × 6 kịch bản trùng khớp,Mục 4.10
+Không chứa bí mật,"Không dùng mật khẩu, khóa API; bỏ tệp tạm khỏi repository",.gitignore

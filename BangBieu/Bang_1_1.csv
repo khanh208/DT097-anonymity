@@ -1,0 +1,9 @@
+﻿Kỹ thuật,"Tác giả, năm",Ý tưởng chính,Hạn chế
+k-anonymity,Samarati (2001); Sweeney (2002a),Mỗi bản ghi lẫn trong nhóm ít nhất k bản ghi trùng QI,Không chặn được suy luận thuộc tính nhạy cảm khi nhóm đồng nhất
+l-diversity,Machanavajjhala và cộng sự (2007),Mỗi nhóm có ít nhất l giá trị nhạy cảm khác nhau,Yếu khi thuộc tính nhạy cảm ít giá trị hoặc phân phối lệch
+t-closeness,Li và cộng sự (2007),Phân phối nhạy cảm của mỗi nhóm cách toàn bảng không quá t,Làm giảm mạnh tính hữu ích khi t nhỏ
+Incognito (lưới tổng quát hóa),LeFevre và cộng sự (2005),Duyệt lưới các mức tổng quát hóa toàn miền,Số phương án tăng theo tích số mức của các cột
+Mondrian,LeFevre và cộng sự (2006),Chia đôi dữ liệu đa chiều tại trung vị,"Nhãn vùng khác nhau giữa các nhóm, khó phân tích chung"
+Quyền riêng tư vi phân,Dwork (2006),Thêm nhiễu có kiểm soát vào kết quả truy vấn,"Không công bố bản ghi gốc, khó dùng cho dữ liệu dạng bảng"
+ARX,Prasser và Kohlmayer (2015),"Phần mềm ẩn danh hóa có giao diện, hỗ trợ k, l, t",Khó tùy biến chỉ số và quy trình đánh giá riêng
+sdcMicro,Templ và cộng sự (2015),Gói R kiểm soát tiết lộ thống kê cho microdata,Phụ thuộc môi trường R

@@ -1,0 +1,25 @@
+Mở trực tiếp sơ đồ trên draw.io (app.diagrams.net):
+
+Hình 1.1 - Minh họa tấn công liên kết trên dữ liệu đã bỏ họ tên
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Ftan_cong_lien_ket.drawio
+
+Hình 2.1 - Cây phân cấp tổng quát hóa của cột học vấn (education)
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Fcay_phan_cap_education.drawio
+
+Hình 2.2 - So sánh tổng quát hóa toàn miền và làm mờ cục bộ
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Ftoan_mien_va_cuc_bo.drawio
+
+Hình 3.2 - Mô hình đe dọa của đề tài
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Fmo_hinh_de_doa.drawio
+
+Hình 3.3 - Kiến trúc tổng thể của chương trình
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Fkien_truc_chuong_trinh.drawio
+
+Hình 3.4 - Lưu đồ thuật toán Lattice (có ràng buộc t và trọng số tùy chọn)
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Fluu_do_lattice.drawio
+
+Hình 3.5 - Lưu đồ thuật toán Mondrian
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Fluu_do_mondrian.drawio
+
+Hình 3.6 - Quy trình đánh giá mỗi phương án
+https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkhanh208%2FDT097-anonymity%2Fmain%2FHinhVe_drawio%2Fquy_trinh_danh_gia.drawio

@@ -1,0 +1,7 @@
+﻿QI,Mức 1,Mức 2,Mức 3,Mức 4
+age,Khoảng 5 năm,Khoảng 10 năm,Khoảng 20 năm,*
+sex,*,,,
+education,"5 nhóm: Below-HS, HS-grad, Some-college/Assoc, Bachelors, Graduate","3 nhóm: Below-HS, HS/College, Higher-Education",*,
+marital_status,"3 nhóm: Married, Never-married, Previously-married",*,,
+occupation,"3 nhóm: White-collar, Blue-collar, Service/Military",*,,
+native_country,"4 châu lục: North-America, Latin-America, Europe, Asia","2 nhóm: North-America, Other",*,

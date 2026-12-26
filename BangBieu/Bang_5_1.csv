@@ -1,0 +1,5 @@
+﻿Giả thuyết,Bằng chứng,Kết luận
+H1: hơn 10% bản ghi duy nhất,"24,46% bản ghi duy nhất, 23,13% nạn nhân bị định danh chắc chắn",Chấp nhận
+H2: k + l không chặn được suy luận theo xác suất,"t lớn nhất 0,593; nạn nhân trong nhóm 99% ≤50K",Chấp nhận
+"H3: t = 0,2 đưa tỉ lệ đoán đúng về mốc đoán bừa","75,33% (khoảng tin cậy chứa 75,2%); độ chính xác giảm còn 0,75",Chấp nhận
+H4: Mondrian và LM có trọng số hữu ích hơn,"Mondrian: chấp nhận ở mọi k, t. LM có trọng số: chỉ khác Lattice ở k = 10 và 50, rõ ở k = 50",Chấp nhận một phần

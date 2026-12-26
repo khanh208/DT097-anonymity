@@ -1,0 +1,11 @@
+﻿Tệp,Số dòng,Chức năng
+download_data.py,23,"Tải UCI Adult, kiểm tra SHA-256"
+src/preprocessing.py,46,"Đọc, làm sạch, chọn 6 QI và thu nhập"
+src/anonymization.py,290,"Cây phân cấp, tổng quát hóa, xóa bản ghi, LM, Thủ công, Lattice (kèm t, trọng số)"
+src/mondrian.py,116,Thuật toán Mondrian (kèm t)
+src/metrics.py,54,"Chỉ số k, l, t, rủi ro định danh theo equivalence class"
+src/evaluation.py,100,"Mô phỏng tấn công liên kết, đo tính hữu ích, đo trọng số cột"
+main.py,284,"Chạy phần giữa kỳ, khảo sát k và l"
+cuoi_ky.py,333,"Chạy phần cuối kỳ, khảo sát t và k, vẽ biểu đồ"
+demo_chi_tiet.py,487,Trình diễn 10 bước có giải thích
+tests/test_pipeline.py,153,16 bài kiểm thử

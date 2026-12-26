@@ -1,0 +1,8 @@
+﻿Thuộc tính,Giá trị
+Tên bộ dữ liệu,"Adult (Census Income), UCI Machine Learning Repository"
+DOI,10.24432/C5XW20
+Giấy phép,"CC BY 4.0, cho phép sao chép và sử dụng lại khi ghi nguồn"
+Ngày tải,15/10/2026
+Tệp sử dụng,"adult.data (32.561 dòng), adult.test (16.281 dòng)"
+SHA-256 adult.data,5b00264637dbfec36bdeaab5676b0b30 9ff9eb788d63554ca0a249491c86603d
+SHA-256 adult.test,a2a9044bc167a35b2361efbabec64e89 d69ce82d9790d2980119aac5fd7e9c05

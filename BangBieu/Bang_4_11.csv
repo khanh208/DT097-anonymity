@@ -1,0 +1,5 @@
+﻿Thành phần bị bỏ,Có thành phần,Không có thành phần
+"Ràng buộc l = 2 (Lattice, k = 5)","Biết chắc thu nhập 0% Xóa 4,81%, độ CX 0,8126","Biết chắc thu nhập 11,88% Xóa 3,22%, độ CX 0,8236"
+"Ràng buộc t = 0,2 (Lattice)","Đoán đúng 75,33%, t lớn nhất 0,200 LM 0,673, độ CX 0,7509","Đoán đúng 82,53%, t lớn nhất 0,593 LM 0,287, độ CX 0,8126"
+"Trọng số LM (Lattice, k = 50)","Độ CX 0,8181, F1 0,602 LM có trọng số 0,257","Độ CX 0,8084, F1 0,550 LM có trọng số 0,336"
+"Làm mờ cục bộ (Mondrian so với Lattice, k = 5)","LM 0,066, xóa 0% Độ CX 0,8273, rủi ro TB 0,0590","LM 0,287, xóa 4,81% Độ CX 0,8126, rủi ro TB 0,0043"

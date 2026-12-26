@@ -1,0 +1,6 @@
+﻿Thí nghiệm,Tham số,Phương án,Script
+Giữa kỳ chính,"k = 5, l = 2, xóa ≤ 5%","Trước, Thủ công, Lattice",main.py
+Khảo sát k giữa kỳ,"k ∈ {2, 5, 10, 20, 50}, l ∈ {1, 2}","Thủ công, Lattice",main.py
+Cuối kỳ chính,"k = 5, l = 2, t = 0,2","Lattice, Lattice+TS, Lattice+t, Mondrian, Mondrian+t",cuoi_ky.py
+Khảo sát t,"t ∈ {không, 0,5; 0,4; 0,3; 0,2; 0,15; 0,1}","Lattice+t, Mondrian+t",cuoi_ky.py
+Khảo sát k cuối kỳ,"k ∈ {2, 5, 10, 20, 50}, l = 2","Lattice, Lattice+TS, Mondrian",cuoi_ky.py

@@ -1,0 +1,7 @@
+﻿Khái niệm trong bài báo,Đại lượng tương ứng trong DT097
+"Biến dữ liệu, tập dữ liệu X","6 QI: age, sex, education, marital_status, occupation, native_country"
+Hai tác nhân không phân biệt được qua X,"Hai bản ghi cùng giá trị QI (sau làm mờ), tức cùng equivalence class"
+Truy vết được (!X),Equivalence class có đúng 1 bản ghi; tỉ lệ bản ghi duy nhất
+k-truy vết (!kX) bị chặn,k-anonymity: mọi equivalence class có ít nhất k bản ghi
+Tri thức de dicto về thu nhập,Equivalence class đồng nhất thu nhập (l = 1); tỉ lệ biết chắc thu nhập
+Tri thức theo xác suất (bài báo chưa mô hình hóa),t-closeness; tỉ lệ kẻ tấn công đoán đúng thu nhập

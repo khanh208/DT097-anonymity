@@ -1,0 +1,17 @@
+﻿Bài kiểm thử,Nội dung kiểm tra
+test_k_anonymity,"k của bảng nhỏ bằng 1, bỏ bản ghi duy nhất thì bằng 2"
+test_l_diversity,Đếm đúng số giá trị thu nhập khác nhau của từng nhóm
+test_t_closeness_binary_is_abs_diff,t của thuộc tính hai giá trị bằng chênh lệch tỉ lệ
+test_privacy_report_risk,"Rủi ro lớn nhất, trung bình và tỉ lệ bản ghi duy nhất"
+test_generalize_age_and_star,Làm mờ tuổi thành khoảng 10 năm và dấu *
+test_generalize_hierarchy_is_monotone,"Cây học vấn gộp đúng nhánh, mức cao nhất là *"
+test_loss_bounds,"LM bằng 0 khi giữ nguyên, bằng 1 khi ẩn hoàn toàn"
+test_violating_mask_suppresses_k_and_l,Đánh dấu đúng bản ghi vi phạm k và l
+test_lattice_result_satisfies_constraints,Kết quả Lattice thỏa k và l
+test_lattice_raises_when_infeasible,Báo lỗi khi không có phương án thỏa (trường hợp lỗi)
+test_manual_never_leaks_violating_class,Thủ công không công bố nhóm vi phạm
+test_violating_mask_t,"Đánh dấu vi phạm t đúng ngưỡng 0,25 và 0,2"
+test_lattice_t_constraint_holds,Lattice+t cho t lớn nhất không vượt ngưỡng
+test_weighted_loss_changes_choice_not_constraints,Trọng số đổi phương án chọn nhưng vẫn thỏa k
+test_mondrian_satisfies_k_l_t_without_suppression,"Mondrian thỏa k, l, t và không xóa bản ghi"
+test_mondrian_labels_cover_original,Nhãn vùng Mondrian chứa đúng giá trị gốc

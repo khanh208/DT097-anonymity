@@ -1,0 +1,18 @@
+﻿Chỉ số,Trước,Thủ công,Lattice
+Số bản ghi được công bố,45.175,39.940,43.000
+Số equivalence class,17.071,304,187
+k-anonymity,1,5,5
+Bản ghi duy nhất (%),"24,46","0,00","0,00"
+Rủi ro định danh trung bình,"0,3779","0,0076","0,0043"
+l-diversity nhỏ nhất,1,2,2
+Bản ghi trong nhóm l = 1 (%),"60,81","0,00","0,00"
+t-closeness lớn nhất,"0,752","0,636","0,593"
+Tỉ lệ bản ghi bị xóa (%),"0,00","11,59","4,81"
+Mất mát thông tin LM,"0,000","0,255","0,287"
+Tấn công: định danh chắc chắn (%),"23,13","0,00","0,00"
+Tấn công: biết chắc thu nhập (%),"60,08","0,00","0,00"
+Tấn công: đoán đúng thu nhập (%),"87,58","81,98","82,53"
+Hữu ích: độ chính xác,"0,8317","0,8023","0,8126"
+Hữu ích: F1 (>50K),"0,6213","0,5894","0,5911"
+Hữu ích: ROC-AUC,"0,8829","0,8535","0,8560"
+Thời gian ẩn danh (giây),,"0,14","7,95"

@@ -1,0 +1,7 @@
+﻿Luận điểm của bài báo,Kết quả trong DT097,Đánh giá
+Dữ liệu truy vết được (!X) cho tri thức về chính cá nhân,"24,46% bản ghi duy nhất; 23,13% nạn nhân bị định danh chắc chắn",Phù hợp
+Chặn k-truy vết (!kX) bảo vệ danh tính,"k = 5: bản ghi duy nhất 0%, rủi ro lớn nhất 0,2",Phù hợp
+Dữ liệu ẩn danh vẫn cho tri thức de dicto,"Lattice k = 5, l = 1 vẫn để kẻ tấn công biết chắc thu nhập của 11,88% nạn nhân",Phù hợp
+Chỉ tri thức de dicto bảo toàn ẩn danh,Tri thức de dicto trở thành thông tin về cá nhân khi kẻ tấn công biết nạn nhân có QI đó (mục 4.7),"Phù hợp, cần thêm giả định về kẻ tấn công"
+Bài báo chỉ xét tri thức chắc chắn,Nhóm 99% ≤50K vẫn đạt l = 2; cần t-closeness để chặn,Đề tài mở rộng
+De re không mạnh hơn de dicto,"Cần nhiều thế giới khả dĩ, bảng thực nghiệm chỉ có một thế giới",Chưa kiểm chứng được

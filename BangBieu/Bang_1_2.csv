@@ -1,0 +1,5 @@
+﻿Mã,Câu hỏi nghiên cứu,Giả thuyết
+RQ1,Dữ liệu đã bỏ định danh trực tiếp có còn rủi ro định danh lại không?,H1: hơn 10% bản ghi là duy nhất theo 6 QI
+RQ2,k-anonymity kết hợp l-diversity có chặn được suy luận thu nhập theo xác suất không?,"H2: không chặn được, t-closeness lớn nhất vẫn trên 0,5"
+RQ3,"Ràng buộc t-closeness có đưa khả năng đoán thu nhập về mức đoán bừa không, và cái giá là bao nhiêu?","H3: với t = 0,2, tỉ lệ đoán đúng gần 75,2% và độ chính xác mô hình giảm rõ"
+RQ4,LM có trọng số và Mondrian có giữ tính hữu ích tốt hơn Lattice ở cùng ràng buộc không?,H4: Mondrian mất ít thông tin hơn và chính xác hơn; LM có trọng số chọn phương án hữu ích hơn

@@ -1,0 +1,6 @@
+﻿Thành phần,"Phiên bản, cấu hình"
+Hệ điều hành,Windows 11 Home Single Language (10.0.26300)
+Bộ xử lý,"Intel Core i5-10210U 1,60 GHz, 4 nhân 8 luồng"
+Bộ nhớ,"RAM 11,8 GB"
+Ngôn ngữ,Python 3.14.3
+Thư viện,pandas 3.0.1; NumPy 2.4.3; scikit-learn 1.8.0; matplotlib 3.11.2; pytest 9.1.1
